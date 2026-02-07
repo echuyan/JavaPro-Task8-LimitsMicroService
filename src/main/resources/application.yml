@@ -1,0 +1,25 @@
+server:
+  port: 8083
+
+spring:
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rpup-wallet-operations
+    username: deal_pay_workflow
+    password: deal_pay_workflow
+    driver-class-name: org.postgresql.Driver
+
+limits:
+  default: 10000.00
+
+app:
+  timezone: Europe/Moscow

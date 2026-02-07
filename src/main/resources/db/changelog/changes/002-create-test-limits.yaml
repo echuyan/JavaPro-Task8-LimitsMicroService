@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-test-limits
+      author: echuyan
+      changes:
+        - sql:
+            sql: |
+              insert into user_limits(user_id, daily_limit, default_daily_limit, updated)
+              select gs as user_id, 10000.00, 10000.00, now()
+              from generate_series(1, 100) gs
+              on conflict (user_id) do nothing;
